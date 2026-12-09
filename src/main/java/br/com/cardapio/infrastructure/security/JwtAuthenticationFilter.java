@@ -53,7 +53,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             UUID estabelecimentoId = estabelecimentoIdRaw == null ? null : UUID.fromString(estabelecimentoIdRaw);
             @SuppressWarnings("unchecked")
             List<String> permissions = (List<String>) claims.getOrDefault("permissions", List.of());
-            AuthenticatedUser principal = new AuthenticatedUser(
+            UsuarioAutenticado principal = new UsuarioAutenticado(
                     UUID.fromString(claims.getSubject()),
                     claims.get("email", String.class),
                     role,

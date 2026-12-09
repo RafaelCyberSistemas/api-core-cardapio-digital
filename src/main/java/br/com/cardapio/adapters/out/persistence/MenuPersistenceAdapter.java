@@ -6,6 +6,7 @@ import br.com.cardapio.application.port.out.MenuRepositoryPort;
 import br.com.cardapio.domain.model.Menu;
 import org.springframework.stereotype.Component;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @Component
@@ -28,5 +29,11 @@ public class MenuPersistenceAdapter implements MenuRepositoryPort {
     @Override
     public boolean existsByEstabelecimentoId(UUID estabelecimentoId) {
         return repository.existsByEstabelecimentoId(estabelecimentoId);
+    }
+
+    @Override
+    public Optional<Menu> findByEstabelecimentoId(UUID estabelecimentoId) {
+        return repository.findByEstabelecimentoId(estabelecimentoId)
+                .map(entity -> new Menu(entity.getId(), entity.getEstabelecimentoId()));
     }
 }

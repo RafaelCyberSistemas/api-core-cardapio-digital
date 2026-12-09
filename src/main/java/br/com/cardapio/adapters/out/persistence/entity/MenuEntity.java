@@ -9,16 +9,16 @@ import jakarta.persistence.Table;
 import java.util.UUID;
 
 @Entity
-@Table(name = "menus", indexes = {
+@Table(name = "\"dev-cardapios\"", indexes = {
         @Index(name = "idx_menus_estabelecimento_id", columnList = "estabelecimento_id", unique = true)
 })
 public class MenuEntity {
     @Id
-    @Column(name = "id", nullable = false, updatable = false)
-    private UUID id;
-
-    @Column(name = "estabelecimento_id", nullable = false, unique = true)
+    @Column(name = "estabelecimento_id", nullable = false, updatable = false)
     private UUID estabelecimentoId;
+
+    @Column(name = "cardapio_id", nullable = false)
+    private UUID id;
 
     public UUID getId() {
         return id;

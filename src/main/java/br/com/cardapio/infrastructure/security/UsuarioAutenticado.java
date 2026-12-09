@@ -5,7 +5,7 @@ import br.com.cardapio.domain.model.UserRole;
 import java.util.Set;
 import java.util.UUID;
 
-public record AuthenticatedUser(
+public record UsuarioAutenticado(
         UUID userId,
         String email,
         UserRole role,

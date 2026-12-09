@@ -1,7 +1,7 @@
 package br.com.cardapio.adapters.in.web;
 
 import br.com.cardapio.application.service.TenantAccessService;
-import br.com.cardapio.infrastructure.security.AuthenticatedUser;
+import br.com.cardapio.infrastructure.security.UsuarioAutenticado;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,13 +26,13 @@ public class MenuAdminScopeController {
     @PreAuthorize("hasRole('ADMIN_CARDAPIO')")
     public Map<String, Object> verificarEscopo(
             @PathVariable UUID estabelecimentoId,
-            @AuthenticationPrincipal AuthenticatedUser user
+            @AuthenticationPrincipal UsuarioAutenticado usuario
     ) {
-        tenantAccessService.garantirMesmoEstabelecimento(user, estabelecimentoId);
+        tenantAccessService.garantirMesmoEstabelecimento(usuario, estabelecimentoId);
         return Map.of(
                 "status", "ok",
                 "estabelecimentoId", estabelecimentoId,
-                "userId", user.userId()
+                "userId", usuario.userId()
         );
     }
 }

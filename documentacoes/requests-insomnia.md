@@ -47,6 +47,13 @@ Content-Type: application/json
   "estabelecimentoId": "{{ESTABELECIMENTO_ID}}"
 }
 
+{
+"name": "Rafael Joaquim",
+"email": "diretorialumen@gmail.com",
+"password": "Kayky05@",
+"role": "ADMIN_PLATAFORMA"
+}
+
 # 4) Listar admins de cardápio
 GET {{ BASE_URL }}/api/v1/platform/admin-users
 Authorization: Bearer {{TOKEN_ADMIN_PLATAFORMA}}
@@ -102,4 +109,53 @@ Content-Type: application/json
 
 # 12) Verificar escopo do admin de cardápio
 GET {{ BASE_URL }}/api/v1/menu-admin/estabelecimentos/{{ESTABELECIMENTO_ID}}/scope-check
+Authorization: Bearer {{TOKEN_ADMIN_CARDAPIO}}
+
+# 13) Cadastrar produto
+POST {{ BASE_URL }}/api/v1/menu-admin/produtos
+Authorization: Bearer {{TOKEN_ADMIN_CARDAPIO}}
+Content-Type: application/json
+
+{
+  "nome": "Hamburguer Artesanal",
+  "preco": 32.90,
+  "categoria": "lanches",
+  "descricaoIngredientes": "Pao brioche, carne 180g, queijo, alface e tomate",
+  "disponivel": true,
+  "imagem": "https://cdn.cardapio.local/produtos/hamburguer-artesanal.png"
+}
+
+# 14) Listar produtos do estabelecimento autenticado
+GET {{ BASE_URL }}/api/v1/menu-admin/produtos
+Authorization: Bearer {{TOKEN_ADMIN_CARDAPIO}}
+
+# 15) Editar produto
+PUT {{ BASE_URL }}/api/v1/menu-admin/produtos/{{PRODUTO_ID}}
+Authorization: Bearer {{TOKEN_ADMIN_CARDAPIO}}
+Content-Type: application/json
+
+{
+  "nome": "Hamburguer Artesanal Duplo",
+  "preco": 39.90,
+  "categoria": "lanches",
+  "descricaoIngredientes": "Pao brioche, duas carnes 180g, queijo, alface e tomate",
+  "disponivel": true,
+  "imagem": "https://cdn.cardapio.local/produtos/hamburguer-artesanal-duplo.png"
+}
+
+# 16) Alterar disponibilidade do produto
+PATCH {{ BASE_URL }}/api/v1/menu-admin/produtos/{{PRODUTO_ID}}/disponibilidade
+Authorization: Bearer {{TOKEN_ADMIN_CARDAPIO}}
+Content-Type: application/json
+
+{
+  "disponivel": false
+}
+
+# 17) Excluir produto
+DELETE {{ BASE_URL }}/api/v1/menu-admin/produtos/{{PRODUTO_ID}}
+Authorization: Bearer {{TOKEN_ADMIN_CARDAPIO}}
+
+# 18) Visualizar preview do cardápio
+GET {{ BASE_URL }}/api/v1/menu-admin/produtos/preview
 Authorization: Bearer {{TOKEN_ADMIN_CARDAPIO}}

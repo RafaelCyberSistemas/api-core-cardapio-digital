@@ -1,15 +1,12 @@
 package br.com.cardapio.adapters.out.persistence.entity;
 
 import br.com.cardapio.domain.model.UserRole;
-import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
-import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Table;
 import jakarta.persistence.Index;
 
@@ -18,12 +15,12 @@ import java.util.Set;
 import java.util.UUID;
 
 @Entity
-@Table(name = "admin_users", indexes = {
+@Table(name = "\"dev-usuarios\"", indexes = {
         @Index(name = "idx_admin_users_estabelecimento_id", columnList = "estabelecimento_id")
 })
 public class AdminUserEntity {
     @Id
-    @Column(name = "id", nullable = false, updatable = false)
+    @Column(name = "usuario_id", nullable = false, updatable = false)
     private UUID id;
 
     @Column(name = "name", nullable = false)
@@ -36,7 +33,7 @@ public class AdminUserEntity {
     private String passwordHash;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "role", nullable = false)
+    @Column(name = "tipo", nullable = false)
     private UserRole role;
 
     @Column(name = "estabelecimento_id")
@@ -45,9 +42,8 @@ public class AdminUserEntity {
     @Column(name = "active", nullable = false)
     private boolean active;
 
-    @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(name = "admin_user_permissions", joinColumns = @JoinColumn(name = "user_id"))
-    @Column(name = "permission")
+    @Convert(converter = StringSetConverter.class)
+    @Column(name = "permissoes", nullable = false)
     private Set<String> permissions = new HashSet<>();
 
     public UUID getId() {

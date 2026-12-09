@@ -13,6 +13,12 @@ spring:
       enabled: true
 
 app:
+  dynamodb:
+    endpoint: http://localhost:8000
+    region: us-east-1
+    access-key: local
+    secret-key: local
+    table-prefix: dev
   security:
     jwt-secret: "12345678901234567890123456789012345678901234567890"
     jwt-expiration-minutes: 180

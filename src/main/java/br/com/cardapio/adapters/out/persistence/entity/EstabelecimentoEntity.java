@@ -9,10 +9,10 @@ import jakarta.persistence.Table;
 import java.util.UUID;
 
 @Entity
-@Table(name = "estabelecimentos")
+@Table(name = "\"dev-estabelecimentos\"")
 public class EstabelecimentoEntity {
     @Id
-    @Column(name = "id", nullable = false, updatable = false)
+    @Column(name = "estabelecimento_id", nullable = false, updatable = false)
     private UUID id;
 
     @Column(name = "nome_razao_social", nullable = false)
